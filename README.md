@@ -78,7 +78,7 @@ directory — הם נקראים מ-`netlify.toml`. מכאן כל push ל-`main` 
    python3 tools/build_dataset.py --check funds_unified.json
    ```
 
-5. עושים commit ל-`funds_unified.json` המעודכן.
+5. מעדכנים את גרסת הנתונים בפרמטר `v` שבתגית `scripts.js` בתחתית `index.html` לחודש הדיווח החדש (למשל `202611`), כדי להימנע ממטמון ישן. עושים commit ל-`funds_unified.json` ול-`index.html` המעודכנים.
 
 דרישות: Python 3, ו-`openpyxl` אם קובצי המקור הם xlsx (`pip install openpyxl`).
 

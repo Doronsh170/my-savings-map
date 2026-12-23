@@ -1,4 +1,5 @@
 /* === לוגיקת הדשבורד הראשית: טעינת נתונים, חיפוש, תיק אישי, סימולציה === */
+const DATASET_VERSION = new URL(document.currentScript.src).searchParams.get('v') || '202611';
 let DATA = [];
 let META = {};
 let DATASET_MAX_PERIOD = null;
@@ -3327,7 +3328,7 @@ function wizScrollIntoView() {
 
 (async function init() {
   try {
-    const res = await fetch('./funds_unified.json');
+    const res = await fetch('./funds_unified.json?v=' + encodeURIComponent(DATASET_VERSION), {cache: 'no-cache'});
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const payload = await res.json();
     DATA = Array.isArray(payload.funds) ? payload.funds : [];
